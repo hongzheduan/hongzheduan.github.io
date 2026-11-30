@@ -796,3 +796,4 @@
 2026-11-28 13:54 UTC  EDGAR-only
 2026-11-29 13:59 UTC  EDGAR-only
 2026-11-30 17:12 UTC  manual-midday-test
+2026-11-30 21:26 UTC  manual
