@@ -1,10 +1,12 @@
-# 2026-11-30: the English homepage is public and indexable. The rest of the site
+# 2026-11-30: the English homepage and the free Preview are public and indexable. The rest of the site
 # is still in private mode (sign-in required), so it stays blocked.
 # Google/Bing use the most specific (longest) matching rule, so the Allow lines
 # below win over the blanket Disallow.
 User-agent: *
 Allow: /$
 Allow: /index.html$
+# Free Preview (public, no sign-in), indexable since 2026-11-30
+Allow: /baizora_main_form_freetier.html$
 # index_cn.html redirects to the EN homepage; crawlable only so search engines see the redirect + noindex
 Allow: /index_cn.html$
 # Files the homepage needs to render (scripts, styles, images)
@@ -12,6 +14,7 @@ Allow: /assets/*.js
 Allow: /assets/*.css
 Allow: /assets/*.png
 Allow: /chat-widget.js
+Allow: /firebase.js
 Allow: /icon-192.png
 Allow: /icon-512.png
 Allow: /apple-touch-icon.png

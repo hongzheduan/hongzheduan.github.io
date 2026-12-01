@@ -1164,6 +1164,7 @@
     @media (max-width: 900px) {
       .pf-hint { display: block; margin: 4px 0 0; }
       .pf-tip { position: static; width: auto; margin-top: 6px; font-size: 12px; }
+      .pf-tip::before { display: none; }   /* hover bridge is desktop-only; inline tips need none */
       .hero-left-card .pulse-find__list li.pf-item { font-size: 13px; font-weight: 700; line-height: 1.4; }
     }
     .pulse-find__list li.pulse-find__more {
@@ -1597,6 +1598,7 @@ Promise.all([
 
 <div class="mobile-drawer" id="mobileDrawer">
   <a href="assets/about.html">About</a>
+  <a href="baizora_main_form_freetier.html">Free Tier</a>
   <div id="mobileAuthLinks"></div>
   <!-- <a href="account.html">Manage Subscription</a> -->
   <a href="pricing.html" class="mobile-gold" id="mobileStartFreeBtn">Start Free — 7 Days</a>

@@ -11,7 +11,9 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Baizora | Free Tier</title>
+  <title>Baizora | Free Preview: Today's Top Movers in the S&amp;P 500 and Nasdaq-100</title>
+  <meta name="description" content="Free, no sign-in: the 20 biggest price movers in the S&amp;P 500 and the 20 in the Nasdaq-100 from the latest session, with 1-year trend lines, price and volume changes, and multi-timeframe stats. Updated after each market close.">
+  <link rel="canonical" href="https://baizora.com/baizora_main_form_freetier.html">
   <link rel="icon" href="assets/baizora_logo_arrow.png">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#060d1f">
@@ -2755,7 +2757,7 @@
       from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     onAuthStateChanged(auth, user => {
-      if (window.BAIZORA_PRIVATE_MODE && !user) { window.location.replace("login.html"); return; }   /* private mode: sign-in required — revert via assets/feature_flags.js */
+      /* 2026-11-30: Preview is public again (no sign-in); the private-mode gate was removed. */
       window._ftUser = user || null;
       const loginBtn       = document.getElementById("navLoginBtn");
       const emailEl        = document.getElementById("navUserEmail");

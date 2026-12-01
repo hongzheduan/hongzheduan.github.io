@@ -377,7 +377,9 @@
     import { auth } from "./firebase.js";
     import {
       createUserWithEmailAndPassword,
-      sendEmailVerification
+      signInWithEmailAndPassword,
+      sendEmailVerification,
+      signOut
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const errorMsg  = document.getElementById("errorMsg");
@@ -386,6 +388,7 @@
     const signupBtn = document.getElementById("signupBtn");
 
     let currentUser = null;
+    let pendingCreds = null;   // kept in memory only, so "Resend" can briefly sign back in
     let resendCooldown = 0;
     let resendInterval = null;
 
@@ -451,6 +454,10 @@
         currentUser = result.user;
         // Send verification email immediately
         await sendEmailVerification(currentUser);
+        // Sign out until the email is verified: sign-in-only pages only check for a user,
+        // and login.html refuses unverified accounts.
+        await signOut(auth);
+        pendingCreds = { email, password };
         setLoading(false);
         showVerifyPanel(email);
       } catch (e) {
@@ -466,12 +473,15 @@
     };
 
     window.resendVerification = async function() {
-      if (!currentUser) return;
+      if (!pendingCreds) return;
       try {
-        await sendEmailVerification(currentUser);
+        const r = await signInWithEmailAndPassword(auth, pendingCreds.email, pendingCreds.password);
+        await sendEmailVerification(r.user);
+        await signOut(auth);
         document.getElementById("verifyNote").textContent = "Verification email resent! Check your inbox.";
         startResendCooldown(60);
       } catch(e) {
+        try { await signOut(auth); } catch (_) {}
         document.getElementById("verifyNote").textContent = "Could not resend. Please try again shortly.";
       }
     };

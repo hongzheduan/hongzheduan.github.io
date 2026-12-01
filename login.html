@@ -500,7 +500,8 @@
     import { auth } from "./firebase.js";
     import {
       signInWithEmailAndPassword,
-      sendPasswordResetEmail
+      sendPasswordResetEmail,
+      signOut
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     window.login = async function () {
@@ -524,6 +525,7 @@
         if (!user.emailVerified) {
           await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
             .then(m => m.sendEmailVerification(user));
+          await signOut(auth);   // unverified users must not stay signed in (sign-in-only pages only check for a user)
           btn.classList.remove("loading");
           showError("Please verify your email first. A new verification link has been sent to " + user.email + ".");
           return;
