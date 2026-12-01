@@ -1,6 +1,8 @@
 ﻿<!DOCTYPE html>
 <html lang="zh">
 <head>
+<!-- 2026-11-30: CN homepage closed while we test paying interest in English only. Everyone (signed in or not) is sent to the EN homepage. To reopen, delete this script. -->
+<script>window.location.replace('index.html');</script>
 <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DWEPM8KFM9"></script>
   <script>
@@ -15,9 +17,7 @@
   <!-- SEO -->
   <meta name="description" content="每日标普500与纳斯达克100量价分析。追踪成交量异动、MA21比率、指数成分股变动及新成员纳入后的表现。免费体验7天。">
   <link rel="canonical" href="https://baizora.com/index_cn.html">
-  <link rel="alternate" hreflang="zh-Hans" href="https://baizora.com/index_cn.html">
-  <link rel="alternate" hreflang="en" href="https://baizora.com/">
-  <link rel="alternate" hreflang="x-default" href="https://baizora.com/">
+  <meta name="robots" content="noindex"><!-- 2026-11-30: CN not maintained for now; only the EN homepage is indexed -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://baizora.com/index_cn.html">
   <meta property="og:title" content="贝佐拉 | 标普500与纳斯达克100量价智能分析平台">
@@ -2093,7 +2093,6 @@ Promise.all([
 
   /* ── Dynamic auth state ── */
   firebase.auth().onAuthStateChanged(function(user) {
-    if (window.BAIZORA_PRIVATE_MODE && !user) { window.location.replace('login_cn.html'); return; }   /* private mode: sign-in required — revert via assets/feature_flags.js */
     const btn         = document.getElementById('navLoginLogout');
     const dashBtn     = document.getElementById('navDashBtn');
     const emailEl     = document.getElementById('navUserEmail');

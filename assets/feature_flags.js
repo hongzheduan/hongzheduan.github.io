@@ -14,8 +14,9 @@ window.BAIZORA_LIVE_PRICES = false;
 // (see assets/revert_yfinance_switch_checklist.html). When true, pages that
 // previously showed scanner data with NO login now redirect signed-out visitors
 // to login.html: baizora_main_form_freetier(.html/_cn), top-price-movers.html,
-// unusual-volume.html, all stocks/*.html, and (2026-09-14) the homepage
-// index(.html/_cn) itself. Each gate is written as
+// unusual-volume.html, all stocks/*.html. (The homepage index(.html/_cn) was gated
+// 2026-09-14 and un-gated again 2026-11-30: it is public, no login needed.)
+// Each gate is written as
 // `if (window.BAIZORA_PRIVATE_MODE && !user) { location.replace('login.html') }`,
 // so flipping this to `false` and pushing re-opens all of them — no other file
 // needs touching. Pages that were already login-only (dashboard, baizora_main_form,

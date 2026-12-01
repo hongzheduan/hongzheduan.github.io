@@ -15,9 +15,6 @@
   <!-- SEO -->
   <meta name="description" content="Daily S&P 500 and Nasdaq-100 price & volume analytics. Track volume spikes, MA21 ratios, index membership changes, and new member performance. Start free for 7 days.">
   <link rel="canonical" href="https://baizora.com/">
-  <link rel="alternate" hreflang="en" href="https://baizora.com/">
-  <link rel="alternate" hreflang="zh-Hans" href="https://baizora.com/index_cn.html">
-  <link rel="alternate" hreflang="x-default" href="https://baizora.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://baizora.com/">
   <meta property="og:title" content="Baizora | S&P 500 & Nasdaq-100 Price & Volume Analytics">
@@ -1151,6 +1148,9 @@
       line-height: 1.55; color: #e2e8f0; text-align: left; font-style: normal;
     }
     .pf-tip b { color: #93c5fd; font-weight: 600; }
+    .pf-where { display: block; margin-bottom: 6px; }
+    .pf-where a { color: #93c5fd; font-weight: 600; text-decoration: underline; }
+    .pf-tip::before { content: ''; position: absolute; left: 0; right: 0; top: -8px; height: 8px; } /* hover bridge so the mouse can reach the link */
     /* desktop: strengths in two columns so the list can grow without pushing the CTA down */
     @media (min-width: 901px) {
       .pulse-find__list:has(.pf-item) { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
@@ -1615,29 +1615,29 @@ Promise.all([
         <div class="pulse-find__lead">Find in one click <span class="pf-hint">hover or tap for how</span></div>
         <ul class="pulse-find__list">
           <li class="pf-item" tabindex="0"><span class="pf-name">Strongest overall setups by Baizora Score</span>
-            <div class="pf-tip"><b>How:</b> open the <b>BAIZORA</b> tab and sort <b>Baizora</b> high to low. The 0 to 100 score blends relative strength, momentum, breakout, trend and volume pressure into one number. <b>Momentum+</b>, <b>Persist</b> and <b>Conviction</b> sort the same way for other angles.</div></li>
+            <div class="pf-tip"><span class="pf-where"><b>Where:</b> <a href="baizora_main_form.html">Price &amp; Volume Scanner</a> (sign in, then <b>Dashboard</b> &rarr; <b>Price &amp; Volume Scanner</b>), in the button row just above the stock table.</span><b>How:</b> open the <b>BAIZORA</b> tab and sort <b>Baizora</b> high to low. The 0 to 100 score blends relative strength, momentum, breakout, trend and volume pressure into one number. <b>Momentum+</b>, <b>Persist</b> and <b>Conviction</b> sort the same way for other angles.</div></li>
           <li class="pf-item" tabindex="0"><span class="pf-name">Price sort: top gainers and losers, today or over any window</span>
-            <div class="pf-tip"><b>How:</b> on <b>1D</b> sort <b>1D P CHG%</b> for the day's movers. Switch to <b>3M</b>, <b>6M</b>, <b>9M</b>, <b>1Y</b>, <b>2Y</b> or <b>5Y</b> and sort <b>P CHG%</b> for the whole window, or <b>MAX P CHG%</b> for its biggest single-day jump. Click any ticker for the full chart.</div></li>
+            <div class="pf-tip"><span class="pf-where"><b>Where:</b> <a href="baizora_main_form.html">Price &amp; Volume Scanner</a> (sign in, then <b>Dashboard</b> &rarr; <b>Price &amp; Volume Scanner</b>), in the button row just above the stock table.</span><b>How:</b> on <b>1D</b> sort <b>1D P CHG%</b> for the day's movers. Switch to <b>3M</b>, <b>6M</b>, <b>9M</b>, <b>1Y</b>, <b>2Y</b> or <b>5Y</b> and sort <b>P CHG%</b> for the whole window, or <b>MAX P CHG%</b> for its biggest single-day jump. Click any ticker for the full chart.</div></li>
           <li class="pf-item" tabindex="0"><span class="pf-name">Volume sort: heaviest trading and unusual volume</span>
-            <div class="pf-tip"><b>How:</b> on <b>1D</b> sort <b>Vol (M)</b> for the most shares traded, or <b>VOL/MA21</b> for unusual volume (2.0 = twice the 21-day average). On longer windows sort <b>MAX V CHG%</b> for the biggest volume spike, and on 3M to 1Y <b>VOL RANK</b> 1 means today was the heaviest day of that window.</div></li>
+            <div class="pf-tip"><span class="pf-where"><b>Where:</b> <a href="baizora_main_form.html">Price &amp; Volume Scanner</a> (sign in, then <b>Dashboard</b> &rarr; <b>Price &amp; Volume Scanner</b>), in the button row just above the stock table.</span><b>How:</b> on <b>1D</b> sort <b>Vol (M)</b> for the most shares traded, or <b>VOL/MA21</b> for unusual volume (2.0 = twice the 21-day average). On longer windows sort <b>MAX V CHG%</b> for the biggest volume spike, and on 3M to 1Y <b>VOL RANK</b> 1 means today was the heaviest day of that window.</div></li>
           <li class="pf-item" tabindex="0"><span class="pf-name">Fundamental sort: P/E, EPS and P/E vs sector</span>
-            <div class="pf-tip"><b>How:</b> open the <b>FUND</b> tab and sort <b>P/E</b>, <b>EPS</b> or <b>Mkt Cap ($B)</b>. <b>PE vs Sector</b> shows each stock's P/E as a premium (+) or discount (&minus;) to its sector average, so you can compare peers at a glance. <b>Beta</b> and <b>Vol 30D</b> sort by how much the stock swings.</div></li>
+            <div class="pf-tip"><span class="pf-where"><b>Where:</b> <a href="baizora_main_form.html">Price &amp; Volume Scanner</a> (sign in, then <b>Dashboard</b> &rarr; <b>Price &amp; Volume Scanner</b>), in the button row just above the stock table.</span><b>How:</b> open the <b>FUND</b> tab and sort <b>P/E</b>, <b>EPS</b> or <b>Mkt Cap ($B)</b>. <b>PE vs Sector</b> shows each stock's P/E as a premium (+) or discount (&minus;) to its sector average, so you can compare peers at a glance. <b>Beta</b> and <b>Vol 30D</b> sort by how much the stock swings.</div></li>
           <li class="pf-item" tabindex="0"><span class="pf-name">Momentum sort: RSI and MACD</span>
-            <div class="pf-tip"><b>How:</b> open the <b>TECH</b> tab and sort <b>RSI</b> (14). Low end = oversold (green, under 30), high end = overbought (red, over 70). Sort <b>MACD</b> low to high to find the closest crossovers: it is the gap between the MACD and signal lines, green when MACD is above the signal and red when below.</div></li>
+            <div class="pf-tip"><span class="pf-where"><b>Where:</b> <a href="baizora_main_form.html">Price &amp; Volume Scanner</a> (sign in, then <b>Dashboard</b> &rarr; <b>Price &amp; Volume Scanner</b>), in the button row just above the stock table.</span><b>How:</b> open the <b>TECH</b> tab and sort <b>RSI</b> (14). Low end = oversold (green, under 30), high end = overbought (red, over 70). Sort <b>MACD</b> low to high to find the closest crossovers: it is the gap between the MACD and signal lines, green when MACD is above the signal and red when below.</div></li>
           <li class="pf-item" tabindex="0"><span class="pf-name">Stocks sitting on a key level like the SMA200</span>
-            <div class="pf-tip"><b>How:</b> open the <b>TECH</b> tab and sort <b>Dist SMA200</b>. Values near 0% are right at the 200-day average. Want only the oversold ones? Pick <b>Screens → SMA200 Oversold</b> (within 5% of the SMA200 with RSI(14) under 35).</div></li>
+            <div class="pf-tip"><span class="pf-where"><b>Where:</b> <a href="baizora_main_form.html">Price &amp; Volume Scanner</a> (sign in, then <b>Dashboard</b> &rarr; <b>Price &amp; Volume Scanner</b>), in the button row just above the stock table.</span><b>How:</b> open the <b>TECH</b> tab and sort <b>Dist SMA200</b>. Values near 0% are right at the 200-day average. Want only the oversold ones? Pick <b>Screens → SMA200 Oversold</b> (within 5% of the SMA200 with RSI(14) under 35).</div></li>
           <li class="pf-item" tabindex="0"><span class="pf-name">Price nearing its heaviest-volume level</span>
-            <div class="pf-tip"><b>How:</b> on the <b>TECH</b> tab sort <b>Dist POC</b>. The POC is the price that traded the most volume over the last year, a common support or resistance zone. Click a ticker and turn on <b>Vol Profile</b> to see it on the chart.</div></li>
+            <div class="pf-tip"><span class="pf-where"><b>Where:</b> <a href="baizora_main_form.html">Price &amp; Volume Scanner</a> (sign in, then <b>Dashboard</b> &rarr; <b>Price &amp; Volume Scanner</b>), in the button row just above the stock table.</span><b>How:</b> on the <b>TECH</b> tab sort <b>Dist POC</b>. The POC is the price that traded the most volume over the last year, a common support or resistance zone. Click a ticker and turn on <b>Vol Profile</b> to see it on the chart.</div></li>
           <li class="pf-item" tabindex="0"><span class="pf-name">Fresh breakouts</span>
-            <div class="pf-tip"><b>How:</b> pick <b>Screens → Breakouts</b>. Shows stocks that closed above a tight base or a flag in the last 5 sessions on heavy volume and are still holding above it.</div></li>
+            <div class="pf-tip"><span class="pf-where"><b>Where:</b> <a href="baizora_main_form.html">Price &amp; Volume Scanner</a> (sign in, then <b>Dashboard</b> &rarr; <b>Price &amp; Volume Scanner</b>), in the <b>Screens</b> menu at the top of the page.</span><b>How:</b> pick <b>Screens → Breakouts</b>. Shows stocks that closed above a tight base or a flag in the last 5 sessions on heavy volume and are still holding above it.</div></li>
           <li class="pf-item" tabindex="0"><span class="pf-name">Oversold stocks turning up</span>
-            <div class="pf-tip"><b>How:</b> pick <b>Screens → SAR Buy Oversold</b>. Parabolic SAR flipped from sell to buy in the last 5 sessions while RSI(14) was under 35.</div></li>
+            <div class="pf-tip"><span class="pf-where"><b>Where:</b> <a href="baizora_main_form.html">Price &amp; Volume Scanner</a> (sign in, then <b>Dashboard</b> &rarr; <b>Price &amp; Volume Scanner</b>), in the <b>Screens</b> menu at the top of the page.</span><b>How:</b> pick <b>Screens → SAR Buy Oversold</b>. Parabolic SAR flipped from sell to buy in the last 5 sessions while RSI(14) was under 35.</div></li>
           <li class="pf-item" tabindex="0"><span class="pf-name">Steady buying pressure</span>
-            <div class="pf-tip"><b>How:</b> pick <b>Screens → Green Streak</b> for several green candles in a row, or <b>Long Green Bar</b> for a big up day that closed near its high. Both let you set the minimum.</div></li>
+            <div class="pf-tip"><span class="pf-where"><b>Where:</b> <a href="baizora_main_form.html">Price &amp; Volume Scanner</a> (sign in, then <b>Dashboard</b> &rarr; <b>Price &amp; Volume Scanner</b>), in the <b>Screens</b> menu at the top of the page.</span><b>How:</b> pick <b>Screens → Green Streak</b> for several green candles in a row, or <b>Long Green Bar</b> for a big up day that closed near its high. Both let you set the minimum.</div></li>
           <li class="pf-item" tabindex="0"><span class="pf-name">New index members, including rumored adds</span>
-            <div class="pf-tip"><b>How:</b> open the <b>All</b> menu and pick <b>New Members</b>. Lists stocks added to the S&amp;P 500 or Nasdaq-100 in the last 30 days, plus ones reported or rumored to join in the next 30. Unconfirmed entries come from news coverage, so treat them as speculative.</div></li>
+            <div class="pf-tip"><span class="pf-where"><b>Where:</b> <a href="baizora_main_form.html">Price &amp; Volume Scanner</a> (sign in, then <b>Dashboard</b> &rarr; <b>Price &amp; Volume Scanner</b>), in the <b>All</b> menu at the top left of the page.</span><b>How:</b> open the <b>All</b> menu and pick <b>New Members</b>. Lists stocks added to the S&amp;P 500 or Nasdaq-100 in the last 30 days, plus ones reported or rumored to join in the next 30. Unconfirmed entries come from news coverage, so treat them as speculative.</div></li>
           <li class="pf-item" tabindex="0"><span class="pf-name">Market heatmap, including P/E vs sector average</span>
-            <div class="pf-tip"><b>How:</b> scroll to <b>Market Heatmap</b> below for the day's moves, then open the <b>Full heatmap</b>. Tiles are grouped by sector and sized by market cap. Switch the color with <b>Color: 1D Change</b>, <b>Baizora Score</b>, <b>P/E</b> or <b>P/E vs Sector</b>, where green is a discount to the sector average and red is a premium. Click any tile for its chart.</div></li>
+            <div class="pf-tip"><span class="pf-where"><b>Where:</b> right here on the homepage, in the <b>Market Heatmap</b> section further down.</span><b>How:</b> scroll to <b>Market Heatmap</b> below for the day's moves, then open the <b>Full heatmap</b>. Tiles are grouped by sector and sized by market cap. Switch the color with <b>Color: 1D Change</b>, <b>Baizora Score</b>, <b>P/E</b> or <b>P/E vs Sector</b>, where green is a discount to the sector average and red is a premium. Click any tile for its chart.</div></li>
         </ul>
       </div>
       <div class="hero-bullets">
@@ -2205,7 +2205,6 @@ Promise.all([
 
   /* ── Dynamic auth state ── */
   firebase.auth().onAuthStateChanged(function(user) {
-    if (window.BAIZORA_PRIVATE_MODE && !user) { window.location.replace('login.html'); return; }   /* private mode: sign-in required — revert via assets/feature_flags.js */
     const btn         = document.getElementById('navLoginLogout');
     const dashBtn     = document.getElementById('navDashBtn');
     const emailEl     = document.getElementById('navUserEmail');

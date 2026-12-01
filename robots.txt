@@ -1,5 +1,21 @@
-# Baizora is in private mode (2026-09-07). Disallow all crawling and indexing.
-# To restore public crawling, revert this file (see git history for the prior
-# per-page all/disallow list) and re-add the Sitemap line.
+# 2026-11-30: the English homepage is public and indexable. The rest of the site
+# is still in private mode (sign-in required), so it stays blocked.
+# Google/Bing use the most specific (longest) matching rule, so the Allow lines
+# below win over the blanket Disallow.
 User-agent: *
+Allow: /$
+Allow: /index.html$
+# index_cn.html redirects to the EN homepage; crawlable only so search engines see the redirect + noindex
+Allow: /index_cn.html$
+# Files the homepage needs to render (scripts, styles, images)
+Allow: /assets/*.js
+Allow: /assets/*.css
+Allow: /assets/*.png
+Allow: /chat-widget.js
+Allow: /icon-192.png
+Allow: /icon-512.png
+Allow: /apple-touch-icon.png
+Allow: /favicon.ico
 Disallow: /
+
+Sitemap: https://baizora.com/sitemap.xml
