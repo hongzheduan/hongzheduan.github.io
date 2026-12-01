@@ -494,17 +494,8 @@
   </script>
 
   <script src="assets/feature_flags.js?v=4"></script>
-  <script>
-    // private mode: no public account creation — revert via assets/feature_flags.js
-    if (window.BAIZORA_PRIVATE_MODE) {
-      var signupRow = document.querySelector('.signup-row');
-      if (signupRow) signupRow.style.display = 'none';
-      var divider = document.querySelector('.divider');
-      if (divider) divider.style.display = 'none';
-      var privateNotice = document.getElementById('privateNotice');
-      if (privateNotice) privateNotice.style.display = 'block';
-    }
-  </script>
+  <!-- 2026-11-30: public account creation reopened (EN). The private-mode block that hid
+       "Create one" and showed #privateNotice was removed; CN pages untouched. -->
   <script type="module">
     import { auth } from "./firebase.js";
     import {
