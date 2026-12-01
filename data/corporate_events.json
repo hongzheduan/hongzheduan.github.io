@@ -6354,6 +6354,15 @@
   ],
   "CBRE": [
     {
+      "date": "2026-12-01",
+      "items": "5.02",
+      "label": "Leadership Change",
+      "type": [
+        "leadership"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1138118/000119312526483068/cbre-20261127.htm"
+    },
+    {
       "date": "2026-11-05",
       "items": "1.01,2.03,9.01",
       "label": "Material Agreement",
@@ -8764,6 +8773,18 @@
     }
   ],
   "CPRT": [
+    {
+      "date": "2026-12-01",
+      "eps": null,
+      "items": "2.02,9.01",
+      "label": "Earnings Report",
+      "period_end": null,
+      "revenue": null,
+      "type": [
+        "earnings"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/900075/000119312526482831/cprt-20261201.htm"
+    },
     {
       "date": "2026-10-16",
       "items": "5.02,9.01",
@@ -11332,6 +11353,15 @@
     }
   ],
   "DRI": [
+    {
+      "date": "2026-12-01",
+      "items": "5.02,9.01",
+      "label": "Leadership Change",
+      "type": [
+        "leadership"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/940944/000094094426000063/dri-20261201.htm"
+    },
     {
       "date": "2026-10-23",
       "items": "1.01,1.02,2.03,9.01",
@@ -20026,6 +20056,15 @@
   ],
   "J": [
     {
+      "date": "2026-12-01",
+      "items": "5.02,9.01",
+      "label": "Leadership Change",
+      "type": [
+        "leadership"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/52988/000119312526482986/d178177d8k.htm"
+    },
+    {
       "date": "2026-11-23",
       "eps": 1.4,
       "items": "2.02,9.01",
@@ -21899,6 +21938,15 @@
     }
   ],
   "LIN": [
+    {
+      "date": "2026-12-01",
+      "items": "1.01,2.03,9.01",
+      "label": "Material Agreement",
+      "type": [
+        "agreement"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1707925/000119312526483696/d127082d8k.htm"
+    },
     {
       "date": "2026-10-29",
       "eps": 3.66,
@@ -24703,6 +24751,18 @@
   ],
   "MRVL": [
     {
+      "date": "2026-12-01",
+      "eps": 0.75,
+      "items": "2.02,9.01",
+      "label": "Earnings Report",
+      "period_end": "2026-10-31",
+      "revenue": 3155200000,
+      "type": [
+        "earnings"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630233d3_8k.htm"
+    },
+    {
       "date": "2026-11-12",
       "items": "5.02,9.01",
       "label": "Leadership Change",
@@ -24722,11 +24782,11 @@
     },
     {
       "date": "2026-11-02",
-      "eps": 0.33,
+      "eps": 0.75,
       "items": "2.02,7.01,9.01",
       "label": "Earnings Report",
-      "period_end": "2026-08-01",
-      "revenue": 2739300000,
+      "period_end": "2026-10-31",
+      "revenue": 3155200000,
       "type": [
         "earnings"
       ],
@@ -26232,6 +26292,18 @@
   ],
   "NTAP": [
     {
+      "date": "2026-12-01",
+      "eps": 2.27,
+      "items": "2.02,9.01",
+      "label": "Earnings Report",
+      "period_end": "2026-10-30",
+      "revenue": 2300000000,
+      "type": [
+        "earnings"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1002047/000119312526483686/ntap-20261201.htm"
+    },
+    {
       "date": "2026-09-02",
       "eps": 1.88,
       "items": "2.02,9.01",
@@ -27001,6 +27073,18 @@
     }
   ],
   "OKTA": [
+    {
+      "date": "2026-12-01",
+      "eps": null,
+      "items": "2.02,9.01",
+      "label": "Earnings Report",
+      "period_end": null,
+      "revenue": null,
+      "type": [
+        "earnings"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000086/okta-20261201.htm"
+    },
     {
       "date": "2026-09-18",
       "items": "5.02,9.01",
@@ -30701,6 +30785,15 @@
   ],
   "ROK": [
     {
+      "date": "2026-12-01",
+      "items": "1.01,2.03,8.01,9.01",
+      "label": "Material Agreement",
+      "type": [
+        "agreement"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1024478/000119312526483761/d593427d8k.htm"
+    },
+    {
       "date": "2026-11-05",
       "eps": 3.1,
       "items": "2.02,9.01",
@@ -34102,10 +34195,10 @@
   "TJX": [
     {
       "date": "2026-11-18",
-      "eps": null,
+      "eps": 1.39,
       "items": "2.02,9.01",
       "label": "Earnings Report",
-      "period_end": null,
+      "period_end": "2026-10-31",
       "revenue": null,
       "type": [
         "earnings"
