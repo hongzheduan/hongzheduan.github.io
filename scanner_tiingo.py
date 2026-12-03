@@ -819,7 +819,7 @@ def _fetch_market_headlines(n=5, lang="en"):
 # set rather than merged into sp_set/nd_set — get_fundamentals() short-circuits
 # EDGAR lookups for them (see ETF_TICKERS check there) since ETFs don't file the
 # XBRL company-facts data those lookups expect.
-ETF_TICKERS = ["VOO", "SPY", "IVV", "QQQ", "QQQM", "FBTC", "USO", "GLD", "SLV", "SGOV", "DIA", "XLF", "XLE", "TOPT", "TQQQ", "FAS"]
+ETF_TICKERS = ["VOO", "SPY", "IVV", "QQQ", "QQQM", "FBTC", "USO", "GLD", "SLV", "DIA", "XLF", "XLE", "XLK", "TOPT", "TQQQ", "FAS"]
 ETF_NAMES = {
     "VOO":  "Vanguard S&P 500 ETF",
     "SPY":  "SPDR S&P 500 ETF Trust",
@@ -830,10 +830,10 @@ ETF_NAMES = {
     "USO":  "United States Oil Fund",
     "GLD":  "SPDR Gold Shares",
     "SLV":  "iShares Silver Trust",
-    "SGOV": "iShares 0-3 Month Treasury Bond ETF",
     "DIA":  "SPDR Dow Jones Industrial Average ETF Trust",
     "XLF":  "Financial Select Sector SPDR Fund",
     "XLE":  "Energy Select Sector SPDR Fund",
+    "XLK":  "Technology Select Sector SPDR Fund",
     "TOPT": "iShares Top 20 U.S. Stocks ETF",
     "TQQQ": "ProShares UltraPro QQQ",
     "FAS":  "Direxion Daily Financial Bull 3X Shares",
@@ -853,10 +853,10 @@ ETF_EXPENSE_RATIO = {
     "USO":  0.86,
     "GLD":  0.40,
     "SLV":  0.50,
-    "SGOV": 0.09,
     "DIA":  0.16,
     "XLF":  0.08,
     "XLE":  0.08,
+    "XLK":  0.08,
     "TOPT": 0.20,
     "TQQQ": 0.78,
     "FAS":  0.88,

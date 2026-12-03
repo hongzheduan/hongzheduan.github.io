@@ -106,7 +106,7 @@
     .tab-btn:hover { color: var(--white); border-color: var(--border-bright); background: rgba(255,255,255,0.04); }
     .tab-btn.active { color: var(--electric-bright); border-color: rgba(59,130,246,0.3); background: rgba(59,130,246,0.08); }
 
-    /* Index selector dropdown — replaces the S&P 500 / Nasdaq 100 / ETF tabs */
+    /* Index selector dropdown — replaces the S&P 500 / Nasdaq 100 / Selected ETF tabs */
     .idx-dd { position: relative; display: inline-block; }
     .idx-dd-toggle b { font-weight: 600; }
     .idx-dd-menu {
@@ -920,7 +920,7 @@
             <button type="button" role="menuitem" class="idx-dd-item active" data-idx="all">All</button>
             <button type="button" role="menuitem" class="idx-dd-item" data-idx="sp500">S&P 500</button>
             <button type="button" role="menuitem" class="idx-dd-item" data-idx="nasdaq">Nasdaq 100</button>
-            <button type="button" role="menuitem" class="idx-dd-item" data-idx="etf">ETF</button>
+            <button type="button" role="menuitem" class="idx-dd-item" data-idx="etf">Selected ETF</button>
             <button type="button" role="menuitem" class="idx-dd-item" data-idx="newmembers">New Members</button>
           </div>
         </div>
@@ -966,7 +966,7 @@
     <button onclick="selectIndex('all'); toggleMenu();">All</button>
     <button onclick="selectIndex('sp500'); toggleMenu();">S&P 500</button>
     <button onclick="selectIndex('nasdaq'); toggleMenu();">Nasdaq 100</button>
-    <button onclick="selectIndex('etf'); toggleMenu();">ETF</button>
+    <button onclick="selectIndex('etf'); toggleMenu();">Selected ETF</button>
     <button onclick="selectIndex('newmembers'); toggleMenu();">New Members</button>
     <div class="drawer-label">Screens</div>
     <button onclick="selectIndex('smarsi'); toggleMenu();">SMA200 Oversold</button>
@@ -1054,7 +1054,7 @@
     </div>
 
     <div id="smarsi" class="section">
-      <p class="smarsi-blurb">Stocks and ETFs trading within 5% of their 200-day moving average (above or below it) with RSI(14) under 35. Universe: S&amp;P 500, Nasdaq-100 and the ETF tab. Opens in the FUND view. A technical screen only, not investment advice.</p>
+      <p class="smarsi-blurb">Stocks and ETFs trading within 5% of their 200-day moving average (above or below it) with RSI(14) under 35. Universe: S&amp;P 500, Nasdaq-100 and the Selected ETF tab. Opens in the FUND view. A technical screen only, not investment advice.</p>
       <table id="smarsiTable"></table>
       <div id="smarsiCards"></div>
       <p class="smarsi-empty" id="smarsiEmpty" style="display:none;"></p>
@@ -1635,7 +1635,7 @@
       all:         { rows: () => combinedRows.length,  label: "All" },
       sp500:       { rows: () => spRows.length,        label: "S&P 500" },
       nasdaq:      { rows: () => ndRows.length,        label: "Nasdaq 100" },
-      etf:         { rows: () => etfRows.length,       label: "ETF" },
+      etf:         { rows: () => etfRows.length,       label: "Selected ETF" },
       newmembers:  { rows: () => newMemberRows.length, label: "New Members" },
       smarsi:      { rows: () => smaRsiRows.length,   label: "SMA200 Oversold" },
       breakout:    { rows: () => breakoutRows.length, label: "Breakouts" },
