@@ -3943,6 +3943,15 @@
   ],
   "AXP": [
     {
+      "date": "2026-12-03",
+      "items": "5.02,7.01,9.01",
+      "label": "Leadership Change",
+      "type": [
+        "leadership"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000443/axp-20261202.htm"
+    },
+    {
       "date": "2026-11-25",
       "items": "5.02",
       "label": "Leadership Change",
@@ -4698,6 +4707,18 @@
     }
   ],
   "BF-B": [
+    {
+      "date": "2026-12-03",
+      "eps": null,
+      "items": "2.02,9.01",
+      "label": "Earnings Report",
+      "period_end": null,
+      "revenue": null,
+      "type": [
+        "earnings"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/14693/000001469326000055/bfb-20261203.htm"
+    },
     {
       "date": "2026-09-21",
       "items": "1.01,2.03,9.01",
@@ -8988,11 +9009,11 @@
   "CRM": [
     {
       "date": "2026-12-02",
-      "eps": null,
+      "eps": 2.47,
       "items": "2.02,9.01",
       "label": "Earnings Report",
-      "period_end": null,
-      "revenue": null,
+      "period_end": "2026-10-31",
+      "revenue": 11630000000,
       "type": [
         "earnings"
       ],
@@ -10488,6 +10509,19 @@
     }
   ],
   "DG": [
+    {
+      "date": "2026-12-03",
+      "eps": 1.49,
+      "items": "2.02,5.02,7.01,9.01",
+      "label": "Earnings Report + Leadership Change",
+      "period_end": "2026-10-30",
+      "revenue": 11132533000,
+      "type": [
+        "earnings",
+        "leadership"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/29534/000110465926134075/tm2630604d1_8k.htm"
+    },
     {
       "date": "2026-11-10",
       "items": "5.02,9.01",
@@ -17748,6 +17782,18 @@
   ],
   "HRL": [
     {
+      "date": "2026-12-03",
+      "eps": 0.2,
+      "items": "2.02,9.01",
+      "label": "Earnings Report",
+      "period_end": "2026-10-25",
+      "revenue": null,
+      "type": [
+        "earnings"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/48465/000004846526000069/hrl-20261203.htm"
+    },
+    {
       "date": "2026-11-16",
       "items": "1.01,2.03,8.01,9.01",
       "label": "Material Agreement",
@@ -18054,6 +18100,15 @@
     }
   ],
   "HSY": [
+    {
+      "date": "2026-12-03",
+      "items": "1.01,7.01,9.01",
+      "label": "Material Agreement",
+      "type": [
+        "agreement"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/47111/000162828026076897/hsy-20261130.htm"
+    },
     {
       "date": "2026-10-29",
       "eps": null,
@@ -21001,6 +21056,18 @@
   ],
   "KR": [
     {
+      "date": "2026-12-03",
+      "eps": null,
+      "items": "2.02,9.01",
+      "label": "Earnings Report",
+      "period_end": null,
+      "revenue": null,
+      "type": [
+        "earnings"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926134087/tm2630942d1_8k.htm"
+    },
+    {
       "date": "2026-09-11",
       "eps": 1.05,
       "items": "2.02,9.01",
@@ -22870,6 +22937,15 @@
     }
   ],
   "MCK": [
+    {
+      "date": "2026-12-03",
+      "items": "1.01,2.03,9.01",
+      "label": "Material Agreement",
+      "type": [
+        "agreement"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/927653/000092765326000295/mck-20261130.htm"
+    },
     {
       "date": "2026-11-04",
       "eps": 10.44,
@@ -31531,6 +31607,56 @@
         "earnings"
       ],
       "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000029/smci-20251104.htm"
+    }
+  ],
+  "SN": [
+    {
+      "date": "2026-11-04",
+      "eps": 2.39,
+      "items": "2.02,9.01",
+      "label": "Earnings Report",
+      "period_end": "2026-09-30",
+      "revenue": 1976427000,
+      "type": [
+        "earnings"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1957132/000195713226000055/sharkninja-20261104.htm"
+    },
+    {
+      "date": "2026-08-05",
+      "eps": 0.92,
+      "items": "2.02,9.01",
+      "label": "Earnings Report",
+      "period_end": "2026-06-30",
+      "revenue": 1765476000,
+      "type": [
+        "earnings"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1957132/000195713226000047/sharkninja-20260805.htm"
+    },
+    {
+      "date": "2026-05-06",
+      "eps": 0.85,
+      "items": "2.02,9.01",
+      "label": "Earnings Report",
+      "period_end": "2026-03-31",
+      "revenue": 1412806000,
+      "type": [
+        "earnings"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1957132/000195713226000033/sharkninja-20260506.htm"
+    },
+    {
+      "date": "2026-02-11",
+      "eps": 1.8,
+      "items": "2.02,8.01",
+      "label": "Earnings Report",
+      "period_end": "2025-12-31",
+      "revenue": 2101434000,
+      "type": [
+        "earnings"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1957132/000195713226000009/sharkninja-20260211.htm"
     }
   ],
   "SNA": [
