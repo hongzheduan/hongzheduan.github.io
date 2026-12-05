@@ -820,3 +820,4 @@
 2026-12-04 16:34 UTC  manual-midday-test
 2026-12-04 20:15 UTC  manual-midday-test
 2026-12-05 02:45 UTC  430PM-scan
+2026-12-05 03:01 UTC  500PM-scan
