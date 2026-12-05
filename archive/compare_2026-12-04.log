@@ -1,6 +1,6 @@
 Tiingo vs yfinance comparison — 2026-12-04
 Threshold: >10% for all metrics
-143 flagged diffs above threshold
+174 flagged diffs above threshold
 
 ============================================================
 KNOWN EXPECTED DIFFERENCES (not bugs)
@@ -64,129 +64,148 @@ VOLUME — systematic offset:
 ------------------------------------------------------------
 PRICE  -- 0 flagged (>10%)
   TOP 10 LARGEST DIFF:
-    ANT      ours=122.02  yf=122.85  diff=0.7%
-    GRMN     ours=293.04  yf=291.49  diff=0.5%
-    AKAM     ours=109.33  yf=109.90  diff=0.5%
-    LYB      ours=54.80  yf=55.08  diff=0.5%
-    BE       ours=214.25  yf=215.29  diff=0.5%
-    RDDT     ours=98.45  yf=98.00  diff=0.5%
-    FFIV     ours=392.96  yf=394.79  diff=0.5%
-    BR       ours=181.53  yf=180.75  diff=0.4%
-    BF-B     ours=30.17  yf=30.29  diff=0.4%
-    ALAB     ours=200.22  yf=200.86  diff=0.3%
+    A        ours=184.37  yf=184.37  diff=0.0%
+    AAPL     ours=345.87  yf=345.87  diff=0.0%
+    ABBV     ours=289.55  yf=289.55  diff=0.0%
+    ABNB     ours=180.46  yf=180.46  diff=0.0%
+    ABT      ours=103.81  yf=103.81  diff=0.0%
+    ACGL     ours=105.36  yf=105.36  diff=0.0%
+    ACN      ours=256.63  yf=256.63  diff=0.0%
+    ADBE     ours=218.60  yf=218.60  diff=0.0%
+    ADI      ours=350.09  yf=350.09  diff=0.0%
+    ADM      ours=66.02  yf=66.02  diff=0.0%
 
 ------------------------------------------------------------
-VOLUME  -- 1 flagged (>10%)
-  FLAGGED (top 1 of 1):
-    NVR      ours=0.02  yf=0.03  diff=20.4% ***
+VOLUME  -- 31 flagged (>10%)
+  FLAGGED (top 20 of 31):
+    CME      ours=1.68  yf=1.17  diff=43.9% ***
+    BKNG     ours=6.73  yf=4.92  diff=36.9% ***
+    PEG      ours=4.94  yf=3.74  diff=32.2% ***
+    GILD     ours=7.82  yf=6.15  diff=27.2% ***
+    CB       ours=2.17  yf=1.74  diff=24.4% ***
+    CVS      ours=9.20  yf=7.46  diff=23.3% ***
+    CI       ours=2.40  yf=1.97  diff=22.1% ***
+    EQIX     ours=0.45  yf=0.37  diff=21.5% ***
+    TRV      ours=1.35  yf=1.12  diff=21.0% ***
+    MRK      ours=11.32  yf=9.36  diff=20.9% ***
+    BR       ours=1.23  yf=1.02  diff=20.8% ***
+    EXR      ours=0.88  yf=0.73  diff=20.4% ***
+    TSN      ours=3.44  yf=2.88  diff=19.5% ***
+    PG       ours=8.89  yf=7.55  diff=17.8% ***
+    ANET     ours=6.18  yf=5.30  diff=16.5% ***
+    FCX      ours=17.65  yf=15.17  diff=16.3% ***
+    TMO      ours=1.80  yf=1.55  diff=16.1% ***
+    MET      ours=2.95  yf=2.54  diff=15.9% ***
+    TRMB     ours=2.43  yf=2.10  diff=15.8% ***
+    NDSN     ours=0.32  yf=0.28  diff=15.3% ***
   TOP 10 LARGEST DIFF:
-    NVR      ours=0.02  yf=0.03  diff=20.4% ***
-    ERIE     ours=0.06  yf=0.06  diff=8.1%
-    MTD      ours=0.05  yf=0.05  diff=6.7%
-    CINF     ours=0.14  yf=0.15  diff=5.3%
-    GL       ours=0.34  yf=0.36  diff=4.9%
-    FDS      ours=0.14  yf=0.15  diff=4.3%
-    DVA      ours=0.25  yf=0.26  diff=3.4%
-    DLTR     ours=0.81  yf=0.84  diff=3.3%
-    AZO      ours=0.11  yf=0.11  diff=3.3%
-    AMP      ours=0.19  yf=0.20  diff=3.3%
+    CME      ours=1.68  yf=1.17  diff=43.9% ***
+    BKNG     ours=6.73  yf=4.92  diff=36.9% ***
+    PEG      ours=4.94  yf=3.74  diff=32.2% ***
+    GILD     ours=7.82  yf=6.15  diff=27.2% ***
+    CB       ours=2.17  yf=1.74  diff=24.4% ***
+    CVS      ours=9.20  yf=7.46  diff=23.3% ***
+    CI       ours=2.40  yf=1.97  diff=22.1% ***
+    EQIX     ours=0.45  yf=0.37  diff=21.5% ***
+    TRV      ours=1.35  yf=1.12  diff=21.0% ***
+    MRK      ours=11.32  yf=9.36  diff=20.9% ***
 
 ------------------------------------------------------------
 MKTCAP  -- 15 flagged (>10%)
   FLAGGED (top 15 of 15):
-    SNDK     ours=$14.76B  yf=$117.93B  diff=87.5% ***
-    SKYD     ours=$6.83B  yf=$32.16B  diff=78.8% ***
-    VMRK     ours=$25.07B  yf=$51.75B  diff=51.6% ***
-    WAT      ours=$47.84B  yf=$95.60B  diff=50.0% ***
-    KMB      ours=$36.54B  yf=$67.40B  diff=45.8% ***
-    CHTR     ours=$17.19B  yf=$26.93B  diff=36.2% ***
-    FOXA     ours=$28.95B  yf=$38.99B  diff=25.7% ***
-    PCG      ours=$39.05B  yf=$32.08B  diff=21.7% ***
-    SPG      ours=$74.85B  yf=$87.80B  diff=14.7% ***
-    NBIS     ours=$25.97B  yf=$29.97B  diff=13.4% ***
-    ACN      ours=$172.58B  yf=$152.56B  diff=13.1% ***
-    UDR      ours=$11.87B  yf=$13.59B  diff=12.6% ***
-    WDAY     ours=$46.17B  yf=$41.15B  diff=12.2% ***
-    BXP      ours=$10.01B  yf=$11.34B  diff=11.7% ***
-    ERIE     ours=$12.80B  yf=$14.49B  diff=11.6% ***
+    SNDK     ours=$14.58B  yf=$116.63B  diff=87.5% ***
+    SKYD     ours=$6.87B  yf=$32.33B  diff=78.8% ***
+    VMRK     ours=$24.89B  yf=$51.44B  diff=51.6% ***
+    WAT      ours=$47.81B  yf=$95.60B  diff=50.0% ***
+    KMB      ours=$36.51B  yf=$67.36B  diff=45.8% ***
+    CHTR     ours=$17.20B  yf=$26.91B  diff=36.1% ***
+    FOXA     ours=$28.84B  yf=$38.83B  diff=25.7% ***
+    PCG      ours=$39.05B  yf=$32.09B  diff=21.7% ***
+    SPG      ours=$75.00B  yf=$88.04B  diff=14.8% ***
+    NBIS     ours=$25.72B  yf=$29.77B  diff=13.6% ***
+    ACN      ours=$171.61B  yf=$151.60B  diff=13.2% ***
+    UDR      ours=$11.84B  yf=$13.56B  diff=12.7% ***
+    WDAY     ours=$46.22B  yf=$41.30B  diff=11.9% ***
+    ERIE     ours=$12.83B  yf=$14.52B  diff=11.6% ***
+    BXP      ours=$10.01B  yf=$11.33B  diff=11.6% ***
   TOP 10 LARGEST DIFF:
-    SNDK     ours=$14.76B  yf=$117.93B  diff=87.5% ***
-    SKYD     ours=$6.83B  yf=$32.16B  diff=78.8% ***
-    VMRK     ours=$25.07B  yf=$51.75B  diff=51.6% ***
-    WAT      ours=$47.84B  yf=$95.60B  diff=50.0% ***
-    KMB      ours=$36.54B  yf=$67.40B  diff=45.8% ***
-    CHTR     ours=$17.19B  yf=$26.93B  diff=36.2% ***
-    FOXA     ours=$28.95B  yf=$38.99B  diff=25.7% ***
-    PCG      ours=$39.05B  yf=$32.08B  diff=21.7% ***
-    SPG      ours=$74.85B  yf=$87.80B  diff=14.7% ***
-    NBIS     ours=$25.97B  yf=$29.97B  diff=13.4% ***
+    SNDK     ours=$14.58B  yf=$116.63B  diff=87.5% ***
+    SKYD     ours=$6.87B  yf=$32.33B  diff=78.8% ***
+    VMRK     ours=$24.89B  yf=$51.44B  diff=51.6% ***
+    WAT      ours=$47.81B  yf=$95.60B  diff=50.0% ***
+    KMB      ours=$36.51B  yf=$67.36B  diff=45.8% ***
+    CHTR     ours=$17.20B  yf=$26.91B  diff=36.1% ***
+    FOXA     ours=$28.84B  yf=$38.83B  diff=25.7% ***
+    PCG      ours=$39.05B  yf=$32.09B  diff=21.7% ***
+    SPG      ours=$75.00B  yf=$88.04B  diff=14.8% ***
+    NBIS     ours=$25.72B  yf=$29.77B  diff=13.6% ***
 
 ------------------------------------------------------------
 PE  -- 57 flagged (>10%)
   FLAGGED (top 20 of 57):
-    BKNG     ours=72.690  yf=16.319  diff=345.4% ***
-    KR       ours=38.980  yf=14.205  diff=174.4% ***
-    BE       ours=0.560  yf=130.429  diff=99.6% ***
-    SNDK     ours=0.830  yf=6.607  diff=87.4% ***
-    BXP      ours=33.720  yf=18.796  diff=79.4% ***
-    CRWD     ours=705.210  yf=2234.333  diff=68.4% ***
-    MLM      ours=14.770  yf=41.613  diff=64.5% ***
-    SRE      ours=27.800  yf=17.490  diff=58.9% ***
-    HPE      ours=23.850  yf=15.008  diff=58.9% ***
-    IFF      ours=112.680  yf=244.671  diff=53.9% ***
-    ASML     ours=49.600  yf=32.715  diff=51.6% ***
-    KMB      ours=11.090  yf=20.920  diff=47.0% ***
-    C        ours=16.590  yf=11.451  diff=44.9% ***
-    MNST     ours=23.330  yf=40.723  diff=42.7% ***
-    NEE      ours=22.180  yf=15.730  diff=41.0% ***
-    OXY      ours=7.330  yf=12.352  diff=40.7% ***
-    DD       ours=78.750  yf=56.261  diff=40.0% ***
+    BKNG     ours=72.800  yf=16.323  diff=346.0% ***
+    KR       ours=39.060  yf=14.260  diff=173.9% ***
+    MRVL     ours=96.150  yf=47.177  diff=103.8% ***
+    BE       ours=0.570  yf=122.449  diff=99.5% ***
+    SNDK     ours=0.820  yf=5.835  diff=85.9% ***
+    BXP      ours=33.720  yf=18.775  diff=79.6% ***
+    CRWD     ours=703.450  yf=2227.583  diff=68.4% ***
+    MLM      ours=14.710  yf=41.804  diff=64.8% ***
+    HPE      ours=23.950  yf=15.055  diff=59.1% ***
+    SRE      ours=27.830  yf=17.522  diff=58.8% ***
+    IFF      ours=112.790  yf=244.914  diff=53.9% ***
+    ASML     ours=49.580  yf=32.563  diff=52.3% ***
+    DELL     ours=20.650  yf=14.033  diff=47.2% ***
+    KMB      ours=11.080  yf=20.948  diff=47.1% ***
+    C        ours=16.680  yf=11.364  diff=46.8% ***
+    MNST     ours=23.520  yf=41.045  diff=42.7% ***
+    NEE      ours=22.190  yf=15.755  diff=40.8% ***
+    DD       ours=78.400  yf=56.000  diff=40.0% ***
     APH      ours=20.820  yf=34.491  diff=39.6% ***
-    HAL      ours=18.540  yf=13.330  diff=39.1% ***
-    DLR      ours=44.700  yf=71.110  diff=37.1% ***
+    OXY      ours=7.350  yf=12.151  diff=39.5% ***
   TOP 10 LARGEST DIFF:
-    BKNG     ours=72.690  yf=16.319  diff=345.4% ***
-    KR       ours=38.980  yf=14.205  diff=174.4% ***
-    BE       ours=0.560  yf=130.429  diff=99.6% ***
-    SNDK     ours=0.830  yf=6.607  diff=87.4% ***
-    BXP      ours=33.720  yf=18.796  diff=79.4% ***
-    CRWD     ours=705.210  yf=2234.333  diff=68.4% ***
-    MLM      ours=14.770  yf=41.613  diff=64.5% ***
-    SRE      ours=27.800  yf=17.490  diff=58.9% ***
-    HPE      ours=23.850  yf=15.008  diff=58.9% ***
-    IFF      ours=112.680  yf=244.671  diff=53.9% ***
+    BKNG     ours=72.800  yf=16.323  diff=346.0% ***
+    KR       ours=39.060  yf=14.260  diff=173.9% ***
+    MRVL     ours=96.150  yf=47.177  diff=103.8% ***
+    BE       ours=0.570  yf=122.449  diff=99.5% ***
+    SNDK     ours=0.820  yf=5.835  diff=85.9% ***
+    BXP      ours=33.720  yf=18.775  diff=79.6% ***
+    CRWD     ours=703.450  yf=2227.583  diff=68.4% ***
+    MLM      ours=14.710  yf=41.804  diff=64.8% ***
+    HPE      ours=23.950  yf=15.055  diff=59.1% ***
+    SRE      ours=27.830  yf=17.522  diff=58.8% ***
 
 ------------------------------------------------------------
-EPS  -- 70 flagged (>10%)
-  FLAGGED (top 20 of 70):
-    BE       ours=381.260  yf=1.650  diff=23006.7% ***
+EPS  -- 71 flagged (>10%)
+  FLAGGED (top 20 of 71):
+    BE       ours=381.260  yf=1.760  diff=21562.5% ***
+    RKT      ours=0.550  yf=-0.030  diff=1933.3% ***
     VMRK     ours=2.310  yf=-0.150  diff=1640.0% ***
     SKYD     ours=-0.230  yf=-0.020  diff=1050.0% ***
     GPN      ours=-4.550  yf=0.560  diff=912.5% ***
-    SNDK     ours=125.120  yf=15.680  diff=698.0% ***
+    SNDK     ours=125.120  yf=17.560  diff=612.5% ***
     NFLX     ours=-14.240  yf=3.460  diff=511.6% ***
     NOW      ours=-3.750  yf=1.390  diff=369.8% ***
-    SPCX     ours=-0.440  yf=0.240  diff=283.3% ***
+    SPCX     ours=-0.440  yf=0.230  diff=291.3% ***
     NBIS     ours=0.330  yf=-0.260  diff=226.9% ***
     CRWD     ours=0.380  yf=0.120  diff=216.7% ***
-    MLM      ours=37.790  yf=13.400  diff=182.0% ***
+    MLM      ours=37.790  yf=13.300  diff=184.1% ***
     TPL      ours=-1.870  yf=8.510  diff=122.0% ***
     IFF      ours=0.760  yf=0.350  diff=117.1% ***
-    KMB      ours=9.910  yf=5.250  diff=88.8% ***
+    KMB      ours=9.910  yf=5.240  diff=89.1% ***
     BKNG     ours=2.067  yf=9.220  diff=77.6% ***
     MNST     ours=1.920  yf=1.100  diff=74.5% ***
-    DOW      ours=-2.210  yf=-1.310  diff=68.7% ***
-    OXY      ours=7.420  yf=4.400  diff=68.6% ***
+    DOW      ours=-2.210  yf=-1.290  diff=71.3% ***
     APH      ours=3.810  yf=2.300  diff=65.7% ***
-    KR       ours=1.800  yf=4.930  diff=63.5% ***
+    OXY      ours=7.420  yf=4.490  diff=65.3% ***
   TOP 10 LARGEST DIFF:
-    BE       ours=381.260  yf=1.650  diff=23006.7% ***
+    BE       ours=381.260  yf=1.760  diff=21562.5% ***
+    RKT      ours=0.550  yf=-0.030  diff=1933.3% ***
     VMRK     ours=2.310  yf=-0.150  diff=1640.0% ***
     SKYD     ours=-0.230  yf=-0.020  diff=1050.0% ***
     GPN      ours=-4.550  yf=0.560  diff=912.5% ***
-    SNDK     ours=125.120  yf=15.680  diff=698.0% ***
+    SNDK     ours=125.120  yf=17.560  diff=612.5% ***
     NFLX     ours=-14.240  yf=3.460  diff=511.6% ***
     NOW      ours=-3.750  yf=1.390  diff=369.8% ***
-    SPCX     ours=-0.440  yf=0.240  diff=283.3% ***
+    SPCX     ours=-0.440  yf=0.230  diff=291.3% ***
     NBIS     ours=0.330  yf=-0.260  diff=226.9% ***
-    CRWD     ours=0.380  yf=0.120  diff=216.7% ***
