@@ -1827,11 +1827,11 @@
   "AMAT": [
     {
       "date": "2026-11-12",
-      "eps": null,
+      "eps": 3.4,
       "items": "2.02,9.01",
       "label": "Earnings Report",
-      "period_end": null,
-      "revenue": null,
+      "period_end": "2026-10-25",
+      "revenue": 10409000000,
       "type": [
         "earnings"
       ],
@@ -4105,6 +4105,15 @@
     }
   ],
   "BBY": [
+    {
+      "date": "2026-12-11",
+      "items": "5.02,7.01,9.01",
+      "label": "Leadership Change",
+      "type": [
+        "leadership"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/764478/000076447826000052/bby-20261210.htm"
+    },
     {
       "date": "2026-11-24",
       "eps": 1.66,
@@ -10758,6 +10767,15 @@
   ],
   "DTE": [
     {
+      "date": "2026-12-11",
+      "items": "5.02",
+      "label": "Leadership Change",
+      "type": [
+        "leadership"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/936340/000093634026000184/dte-20261209.htm"
+    },
+    {
       "date": "2026-11-24",
       "items": "1.01,2.03,9.01",
       "label": "Material Agreement",
@@ -17002,6 +17020,15 @@
   ],
   "HSY": [
     {
+      "date": "2026-12-11",
+      "items": "5.02,9.01",
+      "label": "Leadership Change",
+      "type": [
+        "leadership"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/47111/000162828026078627/hsy-20261209.htm"
+    },
+    {
       "date": "2026-12-03",
       "items": "1.01,7.01,9.01",
       "label": "Material Agreement",
@@ -17963,6 +17990,25 @@
   ],
   "IP": [
     {
+      "date": "2026-12-11",
+      "items": "1.01,2.03,9.01",
+      "label": "Material Agreement",
+      "type": [
+        "agreement"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/51434/000162828026078656/ip-20261210.htm"
+    },
+    {
+      "date": "2026-12-11",
+      "items": "2.01,2.06,5.02,7.01,9.01",
+      "label": "Acquisition / Disposition Completed + Leadership Change",
+      "type": [
+        "acquisition",
+        "leadership"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/51434/000162828026078650/ip-20261207.htm"
+    },
+    {
       "date": "2026-12-02",
       "items": "1.01,9.01",
       "label": "Material Agreement",
@@ -18707,6 +18753,15 @@
     }
   ],
   "JCI": [
+    {
+      "date": "2026-12-11",
+      "items": "5.02",
+      "label": "Leadership Change",
+      "type": [
+        "leadership"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/833444/000083344426000141/jci-20261209.htm"
+    },
     {
       "date": "2026-10-27",
       "eps": 1.6,
@@ -19721,11 +19776,11 @@
   "KR": [
     {
       "date": "2026-12-03",
-      "eps": null,
+      "eps": 1.11,
       "items": "2.02,9.01",
       "label": "Earnings Report",
-      "period_end": null,
-      "revenue": null,
+      "period_end": "2026-11-07",
+      "revenue": 34874000000,
       "type": [
         "earnings"
       ],
@@ -26802,6 +26857,15 @@
   ],
   "PNW": [
     {
+      "date": "2026-12-11",
+      "items": "5.02,9.01",
+      "label": "Leadership Change",
+      "type": [
+        "leadership"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/764622/000076462226000056/pnw-20261209.htm"
+    },
+    {
       "date": "2026-11-03",
       "eps": 3.49,
       "items": "2.02,7.01,9.01",
@@ -30870,6 +30934,15 @@
     }
   ],
   "SWKS": [
+    {
+      "date": "2026-12-11",
+      "items": "5.02",
+      "label": "Leadership Change",
+      "type": [
+        "leadership"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/4127/000000412726000061/swks-20261210.htm"
+    },
     {
       "date": "2026-11-03",
       "eps": 0.15,
