@@ -3357,11 +3357,11 @@
   "AVGO": [
     {
       "date": "2026-12-09",
-      "eps": null,
+      "eps": 3.22,
       "items": "2.02,8.01,9.01",
       "label": "Earnings Report",
-      "period_end": null,
-      "revenue": null,
+      "period_end": "2026-11-01",
+      "revenue": 35442000000,
       "type": [
         "earnings"
       ],
@@ -7908,11 +7908,11 @@
   "COST": [
     {
       "date": "2026-12-10",
-      "eps": null,
+      "eps": 5.66,
       "items": "2.02,9.01",
       "label": "Earnings Report",
-      "period_end": null,
-      "revenue": null,
+      "period_end": "2026-11-22",
+      "revenue": 75767000000,
       "type": [
         "earnings"
       ],
@@ -11657,6 +11657,15 @@
   ],
   "EOG": [
     {
+      "date": "2026-12-16",
+      "items": "5.02",
+      "label": "Leadership Change",
+      "type": [
+        "leadership"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/821189/000119312526499372/d69992d8k.htm"
+    },
+    {
       "date": "2026-11-05",
       "eps": 5.33,
       "items": "2.02,7.01,9.01",
@@ -12431,6 +12440,15 @@
     }
   ],
   "EXE": [
+    {
+      "date": "2026-12-16",
+      "items": "5.02,7.01,9.01",
+      "label": "Leadership Change",
+      "type": [
+        "leadership"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/895126/000110465926137888/tm2632051d1_8k.htm"
+    },
     {
       "date": "2026-10-27",
       "eps": 2.24,
@@ -19711,6 +19729,18 @@
   ],
   "LEN": [
     {
+      "date": "2026-12-16",
+      "eps": null,
+      "items": "2.02,9.01",
+      "label": "Earnings Report",
+      "period_end": null,
+      "revenue": null,
+      "type": [
+        "earnings"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/920760/000162828026079770/len-20261216.htm"
+    },
+    {
       "date": "2026-10-29",
       "items": "1.01,2.03,9.01",
       "label": "Material Agreement",
@@ -23330,11 +23360,11 @@
   "NDSN": [
     {
       "date": "2026-12-15",
-      "eps": null,
+      "eps": 3.22,
       "items": "2.02,7.01,9.01",
       "label": "Earnings Report",
-      "period_end": null,
-      "revenue": null,
+      "period_end": "2026-10-31",
+      "revenue": 848124000,
       "type": [
         "earnings"
       ],
@@ -26836,6 +26866,15 @@
     }
   ],
   "PSA": [
+    {
+      "date": "2026-12-16",
+      "items": "5.02,7.01,9.01",
+      "label": "Leadership Change",
+      "type": [
+        "leadership"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/1393311/000119312526499346/d104916d8k.htm"
+    },
     {
       "date": "2026-11-12",
       "items": "5.02",
@@ -31210,6 +31249,15 @@
     }
   ],
   "TFC": [
+    {
+      "date": "2026-12-16",
+      "items": "5.02,7.01,9.01",
+      "label": "Leadership Change",
+      "type": [
+        "leadership"
+      ],
+      "url": "https://www.sec.gov/Archives/edgar/data/92230/000009223026000135/tfc-20261214.htm"
+    },
     {
       "date": "2026-10-16",
       "items": "5.02,7.01,9.01",
