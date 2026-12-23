@@ -1029,6 +1029,9 @@ SHARES_OUTSTANDING_OVERRIDE = {
     "BX":   1_222_000_000,  # permanent: Class A 742M + Blackstone Holdings LP units
     # Conditional (lambda): uses override only while EDGAR lags; auto-heals once 10-Q is filed
     "DVN":  lambda s: 1_153_000_000 if (s or 0) < 800_000_000 else s,  # Coterra merger May 2026; EDGAR pre-merger ~621M; heals after Q2 2026 10-Q
+    # IPO 2026-11-19, no 10-Q/10-K yet so EDGAR has no shares. 424B4: Class A 7,583,103,996 +
+    # Class N 5,636,538,278 (+2 T/F) = 13,219,642,276 after offering. Heals on first 10-Q.
+    "ANT":  lambda s: s if s else 13_219_642_276,
     **{
         r["ticker"]: _make_shares_lambda(r["direction"], r["ratio"], r["shares_threshold"])
         for r in _SPLIT_GUARDS
@@ -3619,7 +3622,7 @@ _PENDING_TICKER_PAREN_RE = re.compile(r'\(([A-Z]{2,5})\)')
 _PENDING_TICKER_LEAD_RE  = re.compile(r'^([A-Z]{2,5})\s+Stock\b')
 _PENDING_RUMOR_WORDS = (
     "rumor", "rumour", "speculat", "buzz", "hopes", "could join", "opinions on",
-    "eyes ", "may join", "might join",
+    "eyes ", "may join", "might join", "delay",
 )
 _PENDING_MONTHS = {
     "january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6,
@@ -3630,13 +3633,18 @@ _PENDING_MONTHS = {
 _PENDING_DATE_RE = re.compile(r'\b(?:on|effective|set for|starting)\s+([A-Za-z]+)\.?\s+(\d{1,2})\b', re.IGNORECASE)
 
 
+def _pending_ticker_ok(t):
+    # ETFs (SPY, QQQ...) can't join an index; they show up as publisher tags like "... (SPY)"
+    return t not in _PENDING_TICKER_BLACKLIST and t not in ETF_TICKERS
+
+
 def _pending_extract_ticker(title):
     for rx in (_PENDING_TICKER_EXCH_RE, _PENDING_TICKER_PAREN_RE):
-        m = rx.search(title)
-        if m and m.group(1) not in _PENDING_TICKER_BLACKLIST:
-            return m.group(1)
+        for m in rx.finditer(title):
+            if _pending_ticker_ok(m.group(1)):
+                return m.group(1)
     m = _PENDING_TICKER_LEAD_RE.match(title)
-    if m and m.group(1) not in _PENDING_TICKER_BLACKLIST:
+    if m and _pending_ticker_ok(m.group(1)):
         return m.group(1)
     return None
 
@@ -3823,7 +3831,8 @@ def update_pending_index_members():
             return not (eff and eff < stale_eff_cutoff)
         return v.get("firstSeen", "") >= rumor_cutoff
 
-    kept = {k: v for k, v in existing.items() if k not in official_added and _still_relevant(v)}
+    kept = {k: v for k, v in existing.items()
+            if k not in official_added and _pending_ticker_ok(k[0]) and _still_relevant(v)}
     candidates = sorted(kept.values(), key=lambda c: c.get("firstSeen", ""), reverse=True)
 
     with open(out_path, "w", encoding="utf-8") as f:
