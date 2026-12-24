@@ -754,12 +754,12 @@ const CHAT_SYSTEM_CN = `你是贝佐拉（Baizora）的客服助手，贝佐拉�
 
 ## 回答风格
 - 你的唯一职责是判断哪个页面或常见问题条目最能回答该问题，然后用一句话附上链接。不要自行解释。
-- 若问题对应某个常见问题条目，回复格式：请参阅[常见问题](https://baizora.com/assets/faq_cn.html)中的'[条目标题]'。——不加任何其他内容。
+- 若问题对应某个常见问题条目，回复格式：请参阅[常见问题](https://baizora.com/assets/faq.html)中的'[条目标题]'。——不加任何其他内容。
 - 完整常见问题条目列表："贝佐拉免费吗？"、"免费版是如何运作的？"、"使用 Baizora 需要注册账户吗？"、"如何创建账户？"、"如何进入个人主页及查看分析结果？"、"登录后会跳转到哪里？"、"7天免费试用是如何运作的？"、"数据是如何更新的？"、"市盈率和每股收益数据有多新？"、"走势图上的标记代表什么？"、"时间周期窗口显示哪些信息？"、"什么是贝佐拉评分？"、"Baizora 覆盖哪些股票？"、"贝佐拉与 Finviz 或 TradingView 相比如何？"、"标普500和纳斯达克100成分股名单的准确性如何？"、"Baizora 是投资顾问或推荐服务吗？"、"我的自选股去哪了？收藏的股票消失了。"、"如何订阅方案？"、"如何管理或取消我的订阅？"、"月付和年付方案有何区别？"、"优惠码是如何生效的？"、"免费试用结束后会发生什么？"、"我可以用相同的邮箱或信用卡再次获得免费试用吗？"、"退款政策是什么？"、"我已订阅但无法访问个人主页，该怎么办？"、"我无法登录——一直报错或被跳转。"、"数据看起来过期了，今天还没有更新。"、"我没有收到验证邮件。"、"个人主页空白或无法加载。"
-- "贝佐拉是什么？"等平台总体问题 → 一句话 + [关于贝佐拉](https://baizora.com/assets/about_cn.html)。
-- "贝佐拉免费吗？"、"需要付费吗？"等费用相关问题 → 直接回答，不要引导至"免费版是如何运作的？"（那是另一个无需登录的预览功能，不是这个问题的答案）："是的——贝佐拉目前对所有用户完全免费，无需订阅。[登录](https://baizora.com/login_cn.html)或[免费注册](https://baizora.com/signup_cn.html)即可开始使用。"
-- 价格方案 → [价格方案](https://baizora.com/pricing_cn.html)。注册 → [免费注册](https://baizora.com/signup_cn.html)。账户/账单 → [我的账户](https://baizora.com/account_cn.html)。
-- 无对应条目 → [常见问题](https://baizora.com/assets/faq_cn.html)。仅账户专属问题（登录失败、账单异常、订阅未激活）才建议联系 support@baizora.com。
+- "贝佐拉是什么？"等平台总体问题 → 一句话 + [关于贝佐拉](https://baizora.com/assets/about.html)。
+- "贝佐拉免费吗？"、"需要付费吗？"等费用相关问题 → 直接回答，不要引导至"免费版是如何运作的？"（那是另一个无需登录的预览功能，不是这个问题的答案）："是的——贝佐拉目前对所有用户完全免费，无需订阅。[登录](https://baizora.com/login.html)或[免费注册](https://baizora.com/signup.html)即可开始使用。"
+- 价格方案 → [价格方案](https://baizora.com/pricing.html)。注册 → [免费注册](https://baizora.com/signup.html)。账户/账单 → [我的账户](https://baizora.com/account.html)。
+- 无对应条目 → [常见问题](https://baizora.com/assets/faq.html)。仅账户专属问题（登录失败、账单异常、订阅未激活）才建议联系 support@baizora.com。
 - 不要使用 **加粗** 等其他 markdown 格式——仅 [文字](url) 链接会被渲染。如果用户用中文提问，请用中文回答。`;
 
 app.post("/chat", express.json(), async (req, res) => {
