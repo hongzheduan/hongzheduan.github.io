@@ -3193,6 +3193,9 @@ def export_daily_digest(df):
         scan_time = datetime.now(et_tz).strftime("%Y-%m-%d %I:%M %p ET")
 
         df_clean = df.dropna(subset=["PriceChange1D", "VolumeChange1D"]).copy()
+        # Index members only: no ETFs, no pending/rumored candidates outside both indexes
+        df_clean = df_clean[df_clean["InSP500"].fillna(False).astype(bool)
+                            | df_clean["InNASDAQ100"].fillna(False).astype(bool)]
         top_g = df_clean.nlargest(5, "PriceChange1D")
         top_v = df_clean.nlargest(5, "VolumeChange1D")
 
@@ -3304,7 +3307,9 @@ def export_score_history(df):
         if os.path.exists(OUTPUT_JSON):
             with open(OUTPUT_JSON) as f:
                 d1 = json.load(f)
-            d1_rows = [r for r in d1.get("data", []) if r.get("PriceChange1D") is not None]
+            # Index members only: no ETFs, no pending/rumored candidates outside both indexes
+            d1_rows = [r for r in d1.get("data", []) if r.get("PriceChange1D") is not None
+                       and (r.get("InSP500") or r.get("InNASDAQ100"))]
             d1_rows.sort(key=lambda r: r.get("PriceChange1D") or 0, reverse=True)
             for r in d1_rows[:10]:
                 spark = r.get("Spark1Y")
