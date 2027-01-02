@@ -1,0 +1,200 @@
+Tiingo vs yfinance comparison — 2027-01-02
+Threshold: >10% for all metrics
+135 flagged diffs above threshold
+
+============================================================
+KNOWN EXPECTED DIFFERENCES (not bugs)
+============================================================
+
+EPS / PE — hardcoded adjustments (our side intentional):
+  BRK-B   EDGAR EPS ÷ 1500  (Class A→B conversion)
+  BKNG    EDGAR EPS ÷ 25    (25-for-1 split Apr 2026; auto-disables after Q2 2026 10-Q)
+  CVNA    EDGAR EPS ÷ 5     (5-for-1 split May 2026; auto-disables after Q2 2026 10-Q)
+  KLAC    EDGAR EPS ÷ 10    (10-for-1 split Jun 2026; auto-disables after Q2 2026 10-Q)
+  DD      EDGAR EPS × 3     (1-for-3 reverse split Jun 2026; pre-split EPS ~-0.07; auto-disables when EDGAR EPS abs > 0.20 after Q2 2026 10-Q)
+  HON     EDGAR EPS × 2     (1-for-2 reverse split Jun 29 2026; pre-split EPS ~$3.21; auto-disables when EDGAR EPS abs > 4.0 after Q2/Q3 2026 10-Q)
+
+EPS / PE — inline XBRL fallback (company_facts has no data; we parse filing HTML):
+  V ERIE KKR STZ HSY BRK-B   US 10-Q/10-K  USD   TTM = quarters since last 10-K
+                                                  + Q4 derived (annual − 9M YTD).
+                                                  Fixed 2026-06-30 (commit 973b985):
+                                                  naive 4-quarter sum used to run
+                                                  before the Q4-derivation path and
+                                                  silently skipped the real Q4 (never
+                                                  filed as its own 10-Q), substituting
+                                                  a stale year-ago quarter instead.
+                                                  KKR 1.56→2.93, BRK-B 26.83→33.59,
+                                                  V 11.18→11.47, ERIE 12.37→10.93,
+                                                  STZ 11.82→9.61, HSY 4.90→5.37 — all
+                                                  now match yfinance.
+  ARM ASML CCEP FER PDD      20-F          —      annual only (no 10-Q filed; not
+                                                  affected by the bug above). ASML/
+                                                  CCEP/FER convert EUR→USD via daily
+                                                  ECB rate; PDD uses
+                                                  EarningsPerShareBasicAndDiluted.
+  NBIS                       6-K           USD    annual only (foreign private issuer,
+                                                  furnishes 6-K instead of 10-Q).
+  Diffs vs YF expected: foreign EPS is annual-only (no TTM); FX rate differs by fetch time.
+
+EPS / PE — null (still unavailable):
+  ARES TRI    Filed Form 25-NSE May 2026 — being removed from exchange listing.
+              Will drop out of S&P 500 / Nasdaq-100 universe on next rebalance.
+  FDXF        FedEx Freight spinoff (2026-06); only 8-K/Form 4 filed so far, no
+              10-Q/10-K yet — EPS unavailable until first quarterly filing.
+
+EPS / PE — TTM window vs YF annual anchor:
+  Large diffs (e.g. CI 23.61 vs YF 113.71) often mean YF is anchored to an older
+  annual 10-K that included a one-time gain/charge now outside our rolling TTM.
+  Our TTM = sum of 4 most recent quarters from EDGAR 10-Q/10-K filings.
+  YF trailingEps sources from data vendors and may reflect a different period.
+
+MKTCAP — shares outstanding overrides (SHARES_OUTSTANDING_OVERRIDE, our side intentional):
+  IBKR   1,697,000,000  (Class A 445M + IBG LLC membership units; EDGAR under-reports)
+  BX     1,222,000,000  (Class A 742M + Blackstone Holdings LP units)
+  DVN    1,153,000,000  (Coterra merger May 2026 doubled shares; EDGAR XBRL lags until Q2 2026 10-Q ~Aug 2026)
+  CVNA   shares × 5    (5-for-1 split May 2026; EDGAR pre-split ~219M Class A; heals after Q2 2026 10-Q ~Aug 2026)
+  KLAC   shares × 10   (10-for-1 split Jun 2026; EDGAR pre-split ~130.6M; heals after Q2 2026 10-Q ~Aug 2026)
+  DD     shares ÷ 3    (1-for-3 reverse split Jun 2026; EDGAR pre-split ~410M; heals after Q2 2026 10-Q ~Aug 2026)
+
+VOLUME — systematic offset:
+  Tiingo EOD volume includes extended-hours (pre/after market).
+  YF typically reports regular-session only. Expect ours ~1.5-2x YF across the board.
+============================================================
+
+------------------------------------------------------------
+PRICE  -- 0 flagged (>10%)
+  TOP 10 LARGEST DIFF:
+    CMCSA    ours=27.28  yf=27.27  diff=0.0%
+    FLEX     ours=85.97  yf=85.97  diff=0.0%
+    TMUS     ours=168.82  yf=168.81  diff=0.0%
+    ILMN     ours=232.52  yf=232.51  diff=0.0%
+    A        ours=182.35  yf=182.35  diff=0.0%
+    AAPL     ours=337.33  yf=337.33  diff=0.0%
+    ABBV     ours=290.78  yf=290.78  diff=0.0%
+    ABNB     ours=178.10  yf=178.10  diff=0.0%
+    ABT      ours=110.01  yf=110.01  diff=0.0%
+    ACGL     ours=103.16  yf=103.16  diff=0.0%
+
+------------------------------------------------------------
+VOLUME  -- 10 flagged (>10%)
+  FLAGGED (top 10 of 10):
+    ROIV     ours=8.20  yf=3.08  diff=166.0% ***
+    PGR      ours=1.60  yf=1.36  diff=17.2% ***
+    STLD     ours=0.78  yf=0.67  diff=15.8% ***
+    BR       ours=0.65  yf=0.57  diff=14.8% ***
+    CMS      ours=1.99  yf=1.74  diff=14.4% ***
+    DOC      ours=5.19  yf=4.59  diff=13.1% ***
+    SYK      ours=2.09  yf=1.87  diff=11.7% ***
+    MO       ours=5.57  yf=5.01  diff=11.2% ***
+    UDR      ours=2.82  yf=2.55  diff=10.6% ***
+    ALL      ours=0.77  yf=0.70  diff=10.0% ***
+  TOP 10 LARGEST DIFF:
+    ROIV     ours=8.20  yf=3.08  diff=166.0% ***
+    PGR      ours=1.60  yf=1.36  diff=17.2% ***
+    STLD     ours=0.78  yf=0.67  diff=15.8% ***
+    BR       ours=0.65  yf=0.57  diff=14.8% ***
+    CMS      ours=1.99  yf=1.74  diff=14.4% ***
+    DOC      ours=5.19  yf=4.59  diff=13.1% ***
+    SYK      ours=2.09  yf=1.87  diff=11.7% ***
+    MO       ours=5.57  yf=5.01  diff=11.2% ***
+    UDR      ours=2.82  yf=2.55  diff=10.6% ***
+    ALL      ours=0.77  yf=0.70  diff=10.0% ***
+
+------------------------------------------------------------
+MKTCAP  -- 14 flagged (>10%)
+  FLAGGED (top 14 of 14):
+    SNDK     ours=$11.92B  yf=$95.36B  diff=87.5% ***
+    SKYD     ours=$8.61B  yf=$40.51B  diff=78.7% ***
+    VMRK     ours=$24.78B  yf=$51.20B  diff=51.6% ***
+    KMB      ours=$32.99B  yf=$60.86B  diff=45.8% ***
+    CHTR     ours=$20.33B  yf=$31.81B  diff=36.1% ***
+    FOXA     ours=$31.02B  yf=$41.77B  diff=25.7% ***
+    PCG      ours=$38.83B  yf=$31.91B  diff=21.7% ***
+    SPG      ours=$70.43B  yf=$82.67B  diff=14.8% ***
+    ACN      ours=$157.03B  yf=$138.03B  diff=13.8% ***
+    NBIS     ours=$21.74B  yf=$25.17B  diff=13.6% ***
+    UDR      ours=$11.82B  yf=$13.54B  diff=12.7% ***
+    WDAY     ours=$44.60B  yf=$39.85B  diff=11.9% ***
+    ERIE     ours=$11.61B  yf=$13.15B  diff=11.7% ***
+    BXP      ours=$9.70B  yf=$10.98B  diff=11.6% ***
+  TOP 10 LARGEST DIFF:
+    SNDK     ours=$11.92B  yf=$95.36B  diff=87.5% ***
+    SKYD     ours=$8.61B  yf=$40.51B  diff=78.7% ***
+    VMRK     ours=$24.78B  yf=$51.20B  diff=51.6% ***
+    KMB      ours=$32.99B  yf=$60.86B  diff=45.8% ***
+    CHTR     ours=$20.33B  yf=$31.81B  diff=36.1% ***
+    FOXA     ours=$31.02B  yf=$41.77B  diff=25.7% ***
+    PCG      ours=$38.83B  yf=$31.91B  diff=21.7% ***
+    SPG      ours=$70.43B  yf=$82.67B  diff=14.8% ***
+    ACN      ours=$157.03B  yf=$138.03B  diff=13.8% ***
+    NBIS     ours=$21.74B  yf=$25.17B  diff=13.6% ***
+
+------------------------------------------------------------
+PE  -- 47 flagged (>10%)
+  FLAGGED (top 20 of 47):
+    BKNG     ours=70.300  yf=15.762  diff=346.0% ***
+    BE       ours=0.540  yf=126.877  diff=99.6% ***
+    SNDK     ours=0.670  yf=5.356  diff=87.5% ***
+    BXP      ours=32.670  yf=18.195  diff=79.6% ***
+    CRWD     ours=709.390  yf=2246.417  diff=68.4% ***
+    MLM      ours=14.580  yf=41.107  diff=64.5% ***
+    SRE      ours=26.030  yf=16.390  diff=58.8% ***
+    ASML     ours=51.780  yf=33.324  diff=55.4% ***
+    IFF      ours=101.570  yf=220.543  diff=53.9% ***
+    KMB      ours=10.010  yf=18.927  diff=47.1% ***
+    C        ours=15.690  yf=10.692  diff=46.7% ***
+    MNST     ours=22.840  yf=39.864  diff=42.7% ***
+    NEE      ours=20.880  yf=14.740  diff=41.7% ***
+    DD       ours=73.310  yf=52.362  diff=40.0% ***
+    OXY      ours=7.160  yf=11.833  diff=39.5% ***
+    APH      ours=19.960  yf=32.918  diff=39.4% ***
+    HAL      ours=18.200  yf=13.076  diff=39.2% ***
+    LEN      ours=10.720  yf=17.599  diff=39.1% ***
+    FER      ours=46.010  yf=33.181  diff=38.7% ***
+    DLR      ours=44.440  yf=70.688  diff=37.1% ***
+  TOP 10 LARGEST DIFF:
+    BKNG     ours=70.300  yf=15.762  diff=346.0% ***
+    BE       ours=0.540  yf=126.877  diff=99.6% ***
+    SNDK     ours=0.670  yf=5.356  diff=87.5% ***
+    BXP      ours=32.670  yf=18.195  diff=79.6% ***
+    CRWD     ours=709.390  yf=2246.417  diff=68.4% ***
+    MLM      ours=14.580  yf=41.107  diff=64.5% ***
+    SRE      ours=26.030  yf=16.390  diff=58.8% ***
+    ASML     ours=51.780  yf=33.324  diff=55.4% ***
+    IFF      ours=101.570  yf=220.543  diff=53.9% ***
+    KMB      ours=10.010  yf=18.927  diff=47.1% ***
+
+------------------------------------------------------------
+EPS  -- 64 flagged (>10%)
+  FLAGGED (top 20 of 64):
+    BE       ours=381.260  yf=1.620  diff=23434.6% ***
+    RKT      ours=0.550  yf=-0.030  diff=1933.3% ***
+    VMRK     ours=2.310  yf=-0.150  diff=1640.0% ***
+    SKYD     ours=-0.230  yf=-0.020  diff=1050.0% ***
+    GPN      ours=-4.550  yf=0.560  diff=912.5% ***
+    SNDK     ours=125.120  yf=15.640  diff=700.0% ***
+    NFLX     ours=-14.240  yf=3.460  diff=511.6% ***
+    NOW      ours=-3.750  yf=1.390  diff=369.8% ***
+    SPCX     ours=-0.440  yf=0.240  diff=283.3% ***
+    NBIS     ours=0.330  yf=-0.270  diff=222.2% ***
+    CRWD     ours=0.380  yf=0.120  diff=216.7% ***
+    MLM      ours=37.790  yf=13.400  diff=182.0% ***
+    TPL      ours=-1.870  yf=8.460  diff=122.1% ***
+    IFF      ours=0.760  yf=0.350  diff=117.1% ***
+    MDLN     ours=-0.010  yf=0.440  diff=102.3% ***
+    KMB      ours=9.910  yf=5.240  diff=89.1% ***
+    BKNG     ours=2.067  yf=9.220  diff=77.6% ***
+    MNST     ours=1.920  yf=1.100  diff=74.5% ***
+    DOW      ours=-2.210  yf=-1.290  diff=71.3% ***
+    OXY      ours=7.420  yf=4.490  diff=65.3% ***
+  TOP 10 LARGEST DIFF:
+    BE       ours=381.260  yf=1.620  diff=23434.6% ***
+    RKT      ours=0.550  yf=-0.030  diff=1933.3% ***
+    VMRK     ours=2.310  yf=-0.150  diff=1640.0% ***
+    SKYD     ours=-0.230  yf=-0.020  diff=1050.0% ***
+    GPN      ours=-4.550  yf=0.560  diff=912.5% ***
+    SNDK     ours=125.120  yf=15.640  diff=700.0% ***
+    NFLX     ours=-14.240  yf=3.460  diff=511.6% ***
+    NOW      ours=-3.750  yf=1.390  diff=369.8% ***
+    SPCX     ours=-0.440  yf=0.240  diff=283.3% ***
+    NBIS     ours=0.330  yf=-0.270  diff=222.2% ***
